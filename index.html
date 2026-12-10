@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>metzner.sky – Drohnenaufnahmen von Hannes Metzner</title>
+<meta name="description" content="Foto- und Videoaufnahmen mit der Drohne im Kreis Steinburg und Umgebung. Anfragen per E-Mail an Hannes Metzner.">
+<meta property="og:title" content="metzner.sky – Drohnenaufnahmen">
+<meta property="og:description" content="Foto- und Videoaufnahmen aus der Luft. Kreis Steinburg und Umgebung.">
+<meta property="og:image" content="img/og.jpg">
+<link rel="icon" href="img/favicon.png">
+<style>
+@font-face{font-family:"Montserrat";src:url(fonts/montserrat.woff) format("woff");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Bitter";src:url(fonts/bitter.woff) format("woff");font-weight:100 900;font-display:swap}
+:root{
+  --nebel:#EEF1F2;     /* Marschnebel – Seitenhintergrund */
+  --schiefer:#1E2B33;  /* Text, dunkle Flächen */
+  --dunst:#5F7682;     /* Nebentext */
+  --linie:#CBD4D8;     /* Trennlinien */
+  --abendlicht:#D29A50;/* Akzent: Buttons, Fokus */
+  --weiss:#FFFFFF;
+  --sans:"Montserrat",system-ui,sans-serif;
+  --serif:"Bitter",Georgia,serif;
+  --rand:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--nebel);color:var(--schiefer);font:17px/1.65 var(--serif);-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--abendlicht);outline-offset:3px}
+
+/* Kopfzeile */
+.kopf{position:absolute;inset:0 0 auto;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:18px var(--rand);color:var(--weiss)}
+.kopf .marke{display:flex;align-items:center;gap:12px;text-decoration:none;font:700 18px/1 var(--sans);letter-spacing:.02em}
+.kopf .marke img{width:44px;height:44px}
+.kopf nav{display:flex;gap:28px;font:600 15px/1 var(--sans)}
+.kopf nav a{text-decoration:none;opacity:.9}
+.kopf nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
+@media (max-width:720px){.kopf nav a:not(.nav-kontakt){display:none}}
+
+/* Start */
+.start{position:relative;min-height:min(92vh,980px);display:flex;align-items:flex-end;color:var(--weiss);overflow:hidden}
+.start>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.start::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,30,36,.45) 0%,rgba(20,30,36,0) 30%,rgba(20,30,36,.15) 55%,rgba(20,30,36,.78) 100%)}
+.start .inhalt{position:relative;z-index:2;padding:0 var(--rand) clamp(40px,8vh,90px);max-width:1100px}
+.start h1{font:800 clamp(44px,8.4vw,118px)/.95 var(--sans);letter-spacing:-.03em;margin-bottom:22px}
+.start p{font-size:clamp(17px,1.6vw,20px);max-width:36em;margin-bottom:30px;opacity:.95}
+.start .ort{position:absolute;right:var(--rand);bottom:clamp(40px,8vh,90px);z-index:2;font:500 13px/1.4 var(--sans);opacity:.8;text-align:right}
+@media (max-width:720px){.start .ort{display:none}}
+.knopf{display:inline-block;font:700 16px/1 var(--sans);padding:17px 26px;border-radius:999px;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.knopf.voll{background:var(--abendlicht);color:var(--schiefer)}
+.knopf.voll:hover{background:#e0ab62}
+.knopf.leer{border-color:currentColor;margin-left:10px}
+@media (max-width:480px){.knopf.leer{margin:12px 0 0}}
+
+/* Abschnitte */
+section{padding:clamp(70px,11vw,140px) var(--rand)}
+h2{font:800 clamp(32px,4.6vw,58px)/1.02 var(--sans);letter-spacing:-.025em;margin-bottom:20px;max-width:16em}
+.vorspann{font-size:19px;color:var(--dunst);max-width:34em;margin-bottom:56px}
+
+/* Leistungen */
+.leistungen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,80px);border-top:2px solid var(--schiefer);padding-top:34px}
+@media (max-width:760px){.leistungen{grid-template-columns:1fr}}
+.leistung h3{font:800 26px/1.15 var(--sans);margin-bottom:12px}
+.leistung p{margin-bottom:16px;max-width:30em}
+.leistung ul{list-style:none;border-top:1px solid var(--linie)}
+.leistung li{padding:11px 0;border-bottom:1px solid var(--linie)}
+
+/* Vergleich (Bearbeitung) */
+.vergleich{margin-top:clamp(60px,9vw,110px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:clamp(24px,4vw,60px);align-items:center}
+@media (max-width:860px){.vergleich{grid-template-columns:1fr}}
+.vergleich h3{font:800 26px/1.15 var(--sans);margin-bottom:12px}
+.regler{position:relative;aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:var(--schiefer);touch-action:pan-y}
+.regler img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.regler .oben{clip-path:inset(0 0 0 var(--pos,50%))}
+.regler .griff{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:2px;background:var(--weiss);transform:translateX(-1px);pointer-events:none}
+.regler .griff::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;border-radius:50%;background:var(--weiss);transform:translate(-50%,-50%);box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.regler .marke-l,.regler .marke-r{position:absolute;bottom:14px;font:700 14px/1 var(--sans);color:var(--weiss);background:rgba(20,30,36,.55);padding:8px 12px;border-radius:999px;pointer-events:none}
+.regler .marke-l{left:14px}.regler .marke-r{right:14px}
+.regler input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.regler:focus-within .griff::after{outline:3px solid var(--abendlicht);outline-offset:3px}
+
+/* Arbeiten */
+.arbeiten{background:var(--schiefer);color:var(--weiss)}
+.arbeiten .vorspann{color:#A9BAC2}
+.galerie{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media (max-width:860px){.galerie{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.galerie{grid-template-columns:1fr}}
+.galerie figure{margin:0}
+.galerie img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+.galerie figcaption{font:500 13px/1.4 var(--sans);color:#A9BAC2;padding:8px 2px 4px}
+.film{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(24px,5vw,70px);align-items:center;margin-top:clamp(50px,8vw,100px)}
+@media (max-width:700px){.film{grid-template-columns:1fr}}
+.film video{width:100%;border-radius:6px;background:#000}
+.film h3{font:800 26px/1.15 var(--sans);margin-bottom:12px}
+.film p{color:#C9D4D9;max-width:30em}
+
+/* Ablauf */
+.schritte{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);counter-reset:s}
+@media (max-width:800px){.schritte{grid-template-columns:1fr}}
+.schritte li{counter-increment:s;border-top:2px solid var(--schiefer);padding-top:18px}
+.schritte li::before{content:counter(s);display:block;font:800 54px/1 var(--sans);color:var(--abendlicht);margin-bottom:14px}
+.schritte h3{font:800 21px/1.2 var(--sans);margin-bottom:8px}
+.hinweis{margin-top:48px;font-size:15px;color:var(--dunst);max-width:46em}
+
+/* Über mich */
+.ich{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:center;padding-top:0}
+@media (max-width:800px){.ich{grid-template-columns:1fr}}
+.ich img{border-radius:6px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.ich p{margin-bottom:16px;max-width:32em}
+.ich .links a{font:700 16px/1 var(--sans);margin-right:22px}
+
+/* Kontakt */
+.kontakt{background:#E3E8EA}
+.kontakt-raster{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,5vw,80px)}
+@media (max-width:860px){.kontakt-raster{grid-template-columns:1fr}}
+.mail{font:800 clamp(20px,2.4vw,28px)/1.2 var(--sans);word-break:break-all}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+form .breit{grid-column:1/-1}
+@media (max-width:560px){form{grid-template-columns:1fr}}
+label{display:block;font:600 14px/1.3 var(--sans);margin-bottom:7px}
+input,select,textarea{width:100%;font:16px/1.4 var(--serif);color:var(--schiefer);background:var(--weiss);border:1px solid #AEBCC3;border-radius:6px;padding:13px 14px}
+textarea{min-height:140px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--abendlicht);outline-offset:1px;border-color:var(--schiefer)}
+.formular-hinweis{font-size:14px;color:var(--dunst)}
+
+footer{padding:34px var(--rand);display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;font:500 14px/1.4 var(--sans);color:var(--dunst)}
+footer nav{display:flex;gap:22px}
+</style>
+</head>
+<body>
+
+<header class="kopf">
+  <a class="marke" href="#start"><img src="img/logo-hell.png" alt="">metzner.sky</a>
+  <nav aria-label="Hauptnavigation">
+    <a href="#leistungen">Leistungen</a>
+    <a href="#arbeiten">Arbeiten</a>
+    <a href="#ablauf">Ablauf</a>
+    <a class="nav-kontakt" href="#kontakt">Kontakt</a>
+  </nav>
+</header>
+
+<main>
+  <section class="start" id="start" style="padding:0">
+    <img src="img/hero_0841.jpg" alt="Abendlicht über den Marlborough Sounds bei Picton, Neuseeland, aus der Luft fotografiert">
+    <div class="inhalt">
+      <h1>Ihr Ort,<br>von oben.</h1>
+      <p>Foto- und Videoaufnahmen mit der Drohne für Höfe, Häuser, Baustellen und Veranstaltungen. Im Kreis Steinburg und Umgebung.</p>
+      <a class="knopf voll" href="#kontakt">Aufnahme anfragen</a>
+      <a class="knopf leer" href="#arbeiten">Arbeiten ansehen</a>
+    </div>
+    <div class="ort">Marlborough Sounds<br>Picton, Neuseeland</div>
+  </section>
+
+  <section id="leistungen">
+    <h2>Fotos und Videos aus der Luft</h2>
+    <p class="vorspann">Jede Aufnahme wird von mir bearbeitet, bevor Sie sie bekommen. Sie erhalten die Dateien in voller Auflösung zum Download.</p>
+
+    <div class="leistungen">
+      <article class="leistung">
+        <h3>Fotoaufnahmen</h3>
+        <p>Luftbilder senkrecht von oben oder mit Horizont, im Quer- oder Hochformat.</p>
+        <ul>
+          <li>Hof, Felder und Maschinen im Einsatz</li>
+          <li>Haus und Grundstück</li>
+          <li>Baufortschritt in regelmäßigen Abständen</li>
+          <li>Veranstaltungsgelände und Vereinsplätze</li>
+        </ul>
+      </article>
+      <article class="leistung">
+        <h3>Videoaufnahmen</h3>
+        <p>Ruhige, scharfe Flüge als Rohmaterial oder fertig geschnitten mit lizenzfreier Musik.</p>
+        <ul>
+          <li>Imagefilm für Hof, Betrieb oder Verein</li>
+          <li>Kurze Clips im Hochformat für Instagram</li>
+          <li>Überflug über Grundstück oder Gelände</li>
+          <li>Ernte, Aussaat und andere Arbeiten</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="vergleich">
+      <div>
+        <h3>Was die Bearbeitung ausmacht</h3>
+        <p>Ziehen Sie den Regler: links das Bild direkt aus der Drohne, rechts nach meiner Bearbeitung. Ein Salzsee in Western Australia: Die Bearbeitung holt Farben und Licht zurück, die im Rohbild untergehen.</p>
+      </div>
+      <div class="regler" style="--pos:50%">
+        <img src="img/vergleich_raw.jpg" alt="Unbearbeitetes Drohnenfoto eines Salzsees, flau und blass">
+        <img class="oben" src="img/vergleich_edit.jpg" alt="Bearbeitete Version mit kräftigen Farben und rosa Salzufer">
+        <span class="griff"></span>
+        <span class="marke-l">Original</span><span class="marke-r">Bearbeitet</span>
+        <input type="range" min="0" max="100" value="50" aria-label="Vergleich zwischen Original und bearbeitetem Foto">
+      </div>
+    </div>
+  </section>
+
+  <section class="arbeiten" id="arbeiten">
+    <h2>Arbeiten</h2>
+    <p class="vorspann">Aufnahmen von meinen Reisen durch Australien und Neuseeland. Mehr davon zeige ich auf Instagram unter <a href="https://www.instagram.com/metzner.sky/">@metzner.sky</a>.</p>
+    <div class="galerie">
+      <figure><img src="img/0795.jpg" alt="Fähre in den grünen Marlborough Sounds" loading="lazy"><figcaption>Fähre in den Sounds, Picton, Neuseeland</figcaption></figure>
+      <figure><img src="img/0568.jpg" alt="Traktor mit Sämaschine senkrecht von oben" loading="lazy"><figcaption>Aussaat von oben, Cascade, Western Australia</figcaption></figure>
+      <figure><img src="img/0253.jpg" alt="Langer Steg über türkisem Wasser" loading="lazy"><figcaption>Steg und Küste, Lorne, Victoria</figcaption></figure>
+      <figure><img src="img/0606.jpg" alt="Blauer Traktor im goldenen Abendlicht" loading="lazy"><figcaption>Golden Hour auf dem Feld, Cascade, Western Australia</figcaption></figure>
+      <figure><img src="img/0999.jpg" alt="Großes Wandbild an einer Hauswand von oben" loading="lazy"><figcaption>Wandbild, Christchurch, Neuseeland</figcaption></figure>
+      <figure><img src="img/0860.jpg" alt="Türkise Bucht mit Segelbooten" loading="lazy"><figcaption>Hafen, Picton, Neuseeland</figcaption></figure>
+      <figure><img src="img/0344.jpg" alt="Salzsee und weiße Dünen" loading="lazy"><figcaption>Salzsee und Dünen, Western Australia</figcaption></figure>
+      <figure><img src="img/0039.jpg" alt="Grüne und braune Felder als Muster von oben" loading="lazy"><figcaption>Farmland, Cascade, Western Australia</figcaption></figure>
+      <figure><img src="img/0827.jpg" alt="Sonnenuntergang über einem Meeresarm" loading="lazy"><figcaption>Abend über dem Sund, Picton, Neuseeland</figcaption></figure>
+    </div>
+
+    <div class="film">
+      <video src="video/tag-und-nacht.mp4" poster="video/tag-und-nacht-poster.jpg" controls playsinline preload="none" aria-label="Video: Aussaat bei Tag und Nacht"></video>
+      <div>
+        <h3>Aussaat bei Tag und Nacht</h3>
+        <p>Ein kurzer Clip im Hochformat, wie ich ihn auch für Höfe und Betriebe schneide: echte Flüge, ruhige Schnitte, Musik und Logo am Ende. Cascade, Western Australia.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="ablauf">
+    <h2>So läuft eine Anfrage ab</h2>
+    <p class="vorspann">Vom ersten Kontakt bis zu den fertigen Dateien.</p>
+    <ol class="schritte">
+      <li><h3>Sie schreiben mir</h3><p>Was soll aufgenommen werden, wo und ungefähr wann? Ein paar Sätze per E-Mail reichen.</p></li>
+      <li><h3>Ich plane den Flug</h3><p>Ich prüfe, ob und wie am Ort geflogen werden darf, und stimme mit Ihnen Termin und Wetter ab.</p></li>
+      <li><h3>Flug und Lieferung</h3><p>Nach dem Flug bearbeite ich Fotos und Videos und schicke Ihnen alles per Download-Link.</p></li>
+    </ol>
+    <p class="hinweis">Geflogen wird nur, wo es erlaubt ist, also zum Beispiel nicht über Menschenmengen, in Naturschutzgebieten oder direkt an Bundeswasserstraßen. Bei schlechtem Wetter verschieben wir den Termin.</p>
+  </section>
+
+  <section class="ich" aria-labelledby="ich-titel">
+    <img src="img/0584.jpg" alt="" loading="lazy">
+    <div>
+      <h2 id="ich-titel">Hallo, ich bin Hannes</h2>
+      <p>Mit der Drohne fotografiere und filme ich, seit ich durch Australien und Neuseeland gereist bin: Farmen im Outback, Fähren zwischen grünen Hügeln, Städte im Abendlicht.</p>
+      <p>Heute wohne ich im Kreis Steinburg und fliege dort, wo ich zu Hause bin. Neben den Drohnenaufnahmen graviere ich bei Metzner Laser Holz mit dem Laser.</p>
+      <p class="links"><a href="https://www.instagram.com/metzner.sky/">Instagram @metzner.sky</a><a href="https://hannes161105.github.io/metzner.laser/">Metzner Laser</a></p>
+    </div>
+  </section>
+
+  <section class="kontakt" id="kontakt">
+    <div class="kontakt-raster">
+      <div>
+        <h2>Aufnahme anfragen</h2>
+        <p class="vorspann" style="margin-bottom:24px">Schreiben Sie mir direkt oder füllen Sie das Formular aus. Es öffnet eine fertige E-Mail in Ihrem Mailprogramm.</p>
+        <a class="mail" href="mailto:hannesmetzner2@gmail.com">hannesmetzner2@gmail.com</a>
+      </div>
+      <form id="anfrage" novalidate>
+        <div><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div><label for="f-art">Was soll aufgenommen werden?</label>
+          <select id="f-art" name="art"><option>Fotos</option><option>Video</option><option>Fotos und Video</option></select></div>
+        <div><label for="f-ort">Ort</label><input id="f-ort" name="ort" placeholder="z. B. Hof in Wilster"></div>
+        <div><label for="f-termin">Wunschtermin</label><input id="f-termin" name="termin" placeholder="z. B. Ende März"></div>
+        <div class="breit"><label for="f-text">Nachricht</label><textarea id="f-text" name="text" placeholder="Worum geht es, und wofür brauchen Sie die Aufnahmen?"></textarea></div>
+        <div class="breit"><button class="knopf voll" type="submit">E-Mail vorbereiten</button></div>
+        <p class="breit formular-hinweis" id="f-status" role="status">Ihre Angaben werden nicht auf dieser Seite gespeichert, sondern nur in die E-Mail übernommen.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>© Hannes Metzner, metzner.sky</span>
+  <nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="https://www.instagram.com/metzner.sky/">Instagram</a></nav>
+</footer>
+
+<script>
+// Vergleichsregler
+document.querySelectorAll('.regler').forEach(function(r){
+  var i=r.querySelector('input');
+  function set(){ r.style.setProperty('--pos', i.value+'%'); }
+  i.addEventListener('input', set); set();
+});
+// Formular -> fertige E-Mail
+document.getElementById('anfrage').addEventListener('submit', function(e){
+  e.preventDefault();
+  var f=e.target, s=document.getElementById('f-status');
+  var name=f.name.value.trim();
+  if(!name){ s.textContent='Bitte tragen Sie Ihren Namen ein.'; f.name.focus(); return; }
+  var art=f.art.value;
+  var body='Hallo Hannes,\n\nich interessiere mich für eine Drohnenaufnahme.\n\n'
+    +'Art: '+art+'\nOrt: '+(f.ort.value.trim()||'–')+'\nWunschtermin: '+(f.termin.value.trim()||'–')+'\n\n'
+    +(f.text.value.trim()?f.text.value.trim()+'\n\n':'')+'Viele Grüße\n'+name;
+  location.href='mailto:hannesmetzner2@gmail.com?subject='+encodeURIComponent('Anfrage Drohnenaufnahme: '+art)+'&body='+encodeURIComponent(body);
+  s.textContent='Ihr Mailprogramm öffnet sich mit der fertigen E-Mail. Sie müssen sie nur noch absenden.';
+});
+</script>
+</body>
+</html>
